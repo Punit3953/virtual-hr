@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salarite Virtual HR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-card: rgba(30, 41, 59, 0.6);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .glass-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 102, 241, 0.4);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            font-family: inherit;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 9999px;
+            text-transform: uppercase;
+        }
+
+        .badge-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .badge-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+        }
+
+        .badge-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+        }
+
+        .badge-pending {
+            background: rgba(148, 163, 184, 0.2);
+            color: #cbd5e1;
+        }
+
+        .badge-in_progress {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+        }
+
+        .badge-completed {
+            background: rgba(16, 185, 129, 0.2);
+            color: #6ee7b7;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .task-item {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            border: 1px solid var(--border);
+        }
+
+        .activity-item {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .flex {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="glass-card login-card">
+            <h1 class="text-center">Salarite</h1>
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 2rem;">Virtual HR + ATS Platform</p>
+
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="loginEmail" class="form-input" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password">
+            </div>
+
+            <div id="loginError" class="hidden"
+                style="padding: 0.75rem; background: rgba(239, 68, 68, 0.1); border-radius: 0.5rem; color: #fca5a5; margin-bottom: 1rem;">
+            </div>
+
+            <button onclick="login()" class="btn btn-primary w-full" style="margin-bottom: 1.5rem;">Login</button>
+
+            <div style="border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                <p style="text-align: center; font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                    Demo Credentials</p>
+                <div class="flex">
+                    <button onclick="fillDemo('employer')" class="btn btn-secondary" style="flex: 1;">Employer</button>
+                    <button onclick="fillDemo('vhr')" class="btn btn-secondary" style="flex: 1;">Virtual HR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employer Dashboard -->
+    <div id="employerDashboard" class="hidden container">
+        <div class="header">
+            <div>
+                <h1>Employer Dashboard</h1>
+                <p style="color: var(--text-muted);">Welcome back, <span id="employerName"></span></p>
+            </div>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+
+        <div id="employerStats" class="grid-4" style="margin-bottom: 2rem;"></div>
+
+        <div class="grid-2">
+            <div class="glass-card">
+                <div class="header">
+                    <h3>Tasks</h3>
+                    <button onclick="toggleTaskForm()" class="btn btn-primary">+ New Task</button>
+                </div>
+
+                <div id="taskForm" class="hidden"
+                    style="margin-bottom: 1.5rem; padding: 1.5rem; background: rgba(255,255,255,0.03); border-radius: 0.75rem;">
+                    <div class="form-group">
+                        <label class="form-label">Title</label>
+                        <input type="text" id="taskTitle" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea id="taskDescription" class="form-textarea"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Priority</label>
+                        <select id="taskPriority" class="form-select">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Assign to Virtual HR</label>
+                        <select id="taskAssignee" class="form-select"></select>
+                    </div>
+                    <button onclick="createTask()" class="btn btn-success w-full">Create Task</button>
+                </div>
+
+                <div id="tasksList"></div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;">Live Activity Feed</h3>
+                <div id="activityFeed"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Virtual HR Dashboard -->
+    <div id="vhrDashboard" class="hidden container">
+        <div class="header">
+            <div>
+                <h1>Virtual HR Dashboard</h1>
+                <p style="color: var(--text-muted);">Welcome, <span id="vhrName"></span></p>
+            </div>
+            <button onclick="logout()" class="btn btn-secondary">Logout</button>
+        </div>
+
+        <div class="grid-2">
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;">My Assigned Tasks</h3>
+                <div id="vhrTasks"></div>
+            </div>
+
+            <div class="glass-card">
+                <h3 style="margin-bottom: 1.5rem;">Scheduled Interviews</h3>
+                <div id="interviewsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interview Modal -->
+    <div id="interviewModal" class="hidden modal" onclick="closeInterviewModal()">
+        <div class="glass-card modal-content" onclick="event.stopPropagation()">
+            <h3 style="margin-bottom: 1rem;">Schedule Interview</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Task: <strong id="selectedTaskTitle"></strong>
+            </p>
+
+            <div class="form-group">
+                <label class="form-label">Candidate Name</label>
+                <input type="text" id="candidateName" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Date & Time</label>
+                <input type="datetime-local" id="interviewDateTime" class="form-input">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Interview Mode</label>
+                <select id="interviewMode" class="form-select">
+                    <option value="video">🎥 Video Call</option>
+                    <option value="voice">📞 Voice Call</option>
+                    <option value="chat">💬 Chat Interview</option>
+                </select>
+            </div>
+
+            <div class="flex">
+                <button onclick="scheduleInterview()" class="btn btn-success" style="flex: 1;">Schedule
+                    Interview</button>
+                <button onclick="closeInterviewModal()" class="btn btn-secondary" style="flex: 1;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api';
+        let currentUser = null;
+        let currentTaskForInterview = null;
+        let refreshInterval = null;
+
+        // Check if already logged in
+        const storedUser = localStorage.getItem('user');
+        if (storedUser) {
+            currentUser = JSON.parse(storedUser);
+            showDashboard();
+        }
+
+        function fillDemo(role) {
+            if (role === 'employer') {
+                document.getElementById('loginEmail').value = 'employer@salarite.com';
+                document.getElementById('loginPassword').value = 'employer123';
+            } else {
+                document.getElementById('loginEmail').value = 'vhr@salarite.com';
+                document.getElementById('loginPassword').value = 'vhr123';
+            }
+        }
+
+        async function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                if (!response.ok) throw new Error('Invalid credentials');
+
+                currentUser = await response.json();
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                showDashboard();
+            } catch (error) {
+                document.getElementById('loginError').textContent = error.message;
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('user');
+            currentUser = null;
+            clearInterval(refreshInterval);
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('employerDashboard').classList.add('hidden');
+            document.getElementById('vhrDashboard').classList.add('hidden');
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').classList.add('hidden');
+
+            if (currentUser.role === 'employer') {
+                document.getElementById('employerDashboard').classList.remove('hidden');
+                document.getElementById('employerName').textContent = currentUser.name;
+                loadEmployerData();
+                refreshInterval = setInterval(loadEmployerData, 3000);
+            } else {
+                document.getElementById('vhrDashboard').classList.remove('hidden');
+                document.getElementById('vhrName').textContent = currentUser.name;
+                loadVHRData();
+                refreshInterval = setInterval(loadVHRData, 3000);
+            }
+        }
+
+        async function loadEmployerData() {
+            try {
+                const [summary, tasks, activities, vhrUsers] = await Promise.all([
+                    fetch(`${API_URL}/tasks/summary`).then(r => r.json()),
+                    fetch(`${API_URL}/tasks`).then(r => r.json()),
+                    fetch(`${API_URL}/activities?limit=10`).then(r => r.json()),
+                    fetch(`${API_URL}/users/virtual-hr`).then(r => r.json())
+                ]);
+
+                // Stats
+                document.getElementById('employerStats').innerHTML = `
+                    <div class="glass-card stat-card">
+                        <p style="color: var(--text-muted); font-size: 0.875rem;">Total Tasks</p>
+                        <div class="stat-value">${summary.total}</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <p style="color: var(--text-muted); font-size: 0.875rem;">Pending</p>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #cbd5e1;">${summary.pending}</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <p style="color: var(--text-muted); font-size: 0.875rem;">In Progress</p>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #93c5fd;">${summary.in_progress}</div>
+                    </div>
+                    <div class="glass-card stat-card">
+                        <p style="color: var(--text-muted); font-size: 0.875rem;">Completed</p>
+                        <div style="font-size: 2.5rem; font-weight: 700; color: #6ee7b7;">${summary.completed}</div>
+                    </div>
+                `;
+
+                // Tasks
+                document.getElementById('tasksList').innerHTML = tasks.map(task => `
+                    <div class="task-item">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <strong>${task.title}</strong>
+                            <div>
+                                <span class="badge badge-${task.priority}">${task.priority}</span>
+                                <span class="badge badge-${task.status}">${task.status.replace('_', ' ')}</span>
+                            </div>
+                        </div>
+                        <p style="font-size: 0.875rem; color: var(--text-muted);">${task.description}</p>
+                    </div>
+                `).join('');
+
+                // Activities
+                document.getElementById('activityFeed').innerHTML = activities.map(activity => `
+                    <div class="activity-item">
+                        <p style="font-size: 0.875rem; margin-bottom: 0.25rem;">${activity.description}</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">${new Date(activity.timestamp).toLocaleString()}</p>
+                    </div>
+                `).join('');
+
+                // VHR Users
+                document.getElementById('taskAssignee').innerHTML = '<option value="">Select...</option>' +
+                    vhrUsers.map(vhr => `<option value="${vhr.id}">${vhr.name}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading employer data:', error);
+            }
+        }
+
+        async function loadVHRData() {
+            try {
+                const [tasks, interviews] = await Promise.all([
+                    fetch(`${API_URL}/tasks`).then(r => r.json()),
+                    fetch(`${API_URL}/interviews`).then(r => r.json())
+                ]);
+
+                const myTasks = tasks.filter(t => t.assigned_to === currentUser.id);
+
+                document.getElementById('vhrTasks').innerHTML = myTasks.length === 0 ?
+                    '<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No tasks assigned</p>' :
+                    myTasks.map(task => `
+                        <div class="task-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <strong>${task.title}</strong>
+                                <div>
+                                    <span class="badge badge-${task.priority}">${task.priority}</span>
+                                    <span class="badge badge-${task.status}">${task.status.replace('_', ' ')}</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">${task.description}</p>
+                            ${task.status === 'pending' ? `<button onclick="updateTaskStatus(${task.id}, 'in_progress')" class="btn btn-primary">🚀 Start Task</button>` : ''}
+                            ${task.status === 'in_progress' ? `
+                                <button onclick="updateTaskStatus(${task.id}, 'completed')" class="btn btn-success">✅ Mark Complete</button>
+                                <button onclick="openInterviewModal(${task.id}, '${task.title}')" class="btn btn-secondary">📅 Schedule Interview</button>
+                            ` : ''}
+                        </div>
+                    `).join('');
+
+                document.getElementById('interviewsList').innerHTML = interviews.length === 0 ?
+                    '<p style="text-align: center; color: var(--text-muted); padding: 2rem;">No interviews scheduled</p>' :
+                    interviews.map(interview => `
+                        <div class="task-item">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <strong>${interview.candidate_name}</strong>
+                                <span class="badge badge-${interview.mode}">${interview.mode}</span>
+                            </div>
+                            <p style="font-size: 0.875rem; margin-bottom: 1rem;">📅 ${new Date(interview.scheduled_datetime).toLocaleString()}</p>
+                            <button class="btn btn-primary w-full">Join ${interview.mode} Call</button>
+                        </div>
+                    `).join('');
+            } catch (error) {
+                console.error('Error loading VHR data:', error);
+            }
+        }
+
+        function toggleTaskForm() {
+            document.getElementById('taskForm').classList.toggle('hidden');
+        }
+
+        async function createTask() {
+            const title = document.getElementById('taskTitle').value;
+            const description = document.getElementById('taskDescription').value;
+            const priority = document.getElementById('taskPriority').value;
+            const assigned_to = parseInt(document.getElementById('taskAssignee').value);
+
+            try {
+                await fetch(`${API_URL}/tasks`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, description, priority, assigned_to })
+                });
+
+                document.getElementById('taskTitle').value = '';
+                document.getElementById('taskDescription').value = '';
+                document.getElementById('taskForm').classList.add('hidden');
+                loadEmployerData();
+            } catch (error) {
+                console.error('Error creating task:', error);
+            }
+        }
+
+        async function updateTaskStatus(taskId, status) {
+            try {
+                await fetch(`${API_URL}/tasks/${taskId}`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status })
+                });
+                loadVHRData();
+            } catch (error) {
+                console.error('Error updating task:', error);
+            }
+        }
+
+        function openInterviewModal(taskId, taskTitle) {
+            currentTaskForInterview = taskId;
+            document.getElementById('selectedTaskTitle').textContent = taskTitle;
+            document.getElementById('interviewModal').classList.remove('hidden');
+        }
+
+        function closeInterviewModal() {
+            document.getElementById('interviewModal').classList.add('hidden');
+            currentTaskForInterview = null;
+        }
+
+        async function scheduleInterview() {
+            const candidate_name = document.getElementById('candidateName').value;
+            const scheduled_datetime = new Date(document.getElementById('interviewDateTime').value).toISOString();
+            const mode = document.getElementById('interviewMode').value;
+
+            try {
+                await fetch(`${API_URL}/interviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        task_id: currentTaskForInterview,
+                        candidate_name,
+                        scheduled_datetime,
+                        mode
+                    })
+                });
+
+                document.getElementById('candidateName').value = '';
+                document.getElementById('interviewDateTime').value = '';
+                closeInterviewModal();
+                loadVHRData();
+            } catch (error) {
+                console.error('Error scheduling interview:', error);
+            }
+        }
+    </script>
+</body>
+
+</html>
